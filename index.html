@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MATRIXLAB | Engineering Matrix Calculator</title>
+<meta name="description" content="Kalkulator matriks untuk Teknik Mesin: perkalian hingga 1000 × 1000, RREF, Gauss-Jordan, invers, determinan, dan LU.">
+<meta name="theme-color" content="#050b13">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23050b13'/%3E%3Ctext x='50' y='72' font-size='64' text-anchor='middle' fill='%2300d9ff'%3E%E2%9A%99%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="machine-bg"><div class="blueprint-grid"></div><div class="scanline"></div></div>
+
+<div class="app-shell">
+
+  <header class="top-header">
+    <div class="brand-area">
+      <div class="brand-symbol"><span class="gear-symbol">⚙</span></div>
+      <div class="brand-text">
+        <div class="brand-kicker">TEKNIK MESIN</div>
+        <h1>MATRIX<span>LAB</span></h1>
+        <p>Kalkulator matriks untuk analisis teknik</p>
+      </div>
+    </div>
+    <div class="system-panel">
+      <div class="system-line"><span class="led"></span>SISTEM SIAP</div>
+      <div class="system-version">V3.0</div>
+    </div>
+  </header>
+
+  <div class="engineering-bar">
+    <div><span class="bar-label">BIDANG</span><strong>Teknik Mesin</strong></div>
+    <div><span class="bar-label">PERKALIAN</span><strong>sampai 1000 × 1000</strong></div>
+    <div><span class="bar-label">RREF / INVERS / LU</span><strong>sampai 100 × 100</strong></div>
+    <button class="sample-button" id="sampleBtn" type="button">Muat contoh</button>
+  </div>
+
+  <section class="hero-engineering">
+    <div>
+      <div class="technical-label">Solver matriks</div>
+      <h2>Selesaikan sistem persamaan linear dan analisis struktur</h2>
+      <p>Isi matriks A dan B, pilih operasi, lalu hitung. Matriks sampai 100 × 100 bisa diisi langsung per sel (gunakan panah/Enter untuk berpindah, atau tempel data dari Excel). Matriks yang lebih besar diisi dengan tombol Acak atau Identitas.</p>
+    </div>
+  </section>
+
+  <section class="workspace">
+    <div class="panel">
+      <div class="panel-head"><h2>Matriks A</h2><span class="dim" id="dimA">2 × 2</span></div>
+      <div class="dims">
+        <label>Baris <input type="number" id="Ar" min="1" max="1000" value="2"></label>
+        <label>Kolom <input type="number" id="Ac" min="1" max="1000" value="2"></label>
+      </div>
+      <div class="tools">
+        <button type="button" data-fill="A:rand">Acak</button>
+        <button type="button" data-fill="A:id">Identitas</button>
+        <button type="button" data-fill="A:zero">Nol</button>
+      </div>
+      <div id="gridA"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2>Matriks B</h2><span class="dim" id="dimB">2 × 2</span></div>
+      <div class="dims">
+        <label>Baris <input type="number" id="Br" min="1" max="1000" value="2"></label>
+        <label>Kolom <input type="number" id="Bc" min="1" max="1000" value="2"></label>
+      </div>
+      <div class="tools">
+        <button type="button" data-fill="B:rand">Acak</button>
+        <button type="button" data-fill="B:id">Identitas</button>
+        <button type="button" data-fill="B:zero">Nol</button>
+      </div>
+      <div id="gridB"></div>
+    </div>
+  </section>
+
+  <section class="control-panel">
+    <label for="op">Operasi</label>
+    <select id="op">
+      <optgroup label="Dua matriks (sampai 1000 × 1000)">
+        <option value="add">A + B</option>
+        <option value="sub">A − B</option>
+        <option value="mul" selected>A × B</option>
+        <option value="mulBA">B × A</option>
+        <option value="trA">Transpos A</option>
+        <option value="trB">Transpos B</option>
+      </optgroup>
+      <optgroup label="Satu matriks (sampai 100 × 100)">
+        <option value="detA">Determinan A</option>
+        <option value="detB">Determinan B</option>
+        <option value="invA">Invers A</option>
+        <option value="invB">Invers B</option>
+        <option value="rrefA">RREF A</option>
+        <option value="rrefB">RREF B</option>
+        <option value="gjA">Gauss-Jordan A (dengan langkah)</option>
+        <option value="gjB">Gauss-Jordan B (dengan langkah)</option>
+        <option value="luA">Dekomposisi LU A (PA = LU)</option>
+      </optgroup>
+    </select>
+    <button id="calc" type="button">Hitung</button>
+  </section>
+
+  <section class="result-section" id="result" hidden>
+    <div class="panel-head"><h2>Hasil</h2><span class="result-status" id="status"></span></div>
+    <div id="resultContent"></div>
+    <details id="stepsBox" hidden>
+      <summary>Langkah perhitungan (<span id="stepCount">0</span>)</summary>
+      <div id="stepsContent"></div>
+    </details>
+  </section>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
